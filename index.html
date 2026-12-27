@@ -16,8 +16,7 @@ body{
   radial-gradient(ellipse at 85% 80%,rgba(160,35,90,.35),transparent 45%),
   radial-gradient(circle at 50% 0%,rgba(130,45,90,.25),transparent 45%),
   linear-gradient(135deg,#180713,#401027,#210817);
- font-family:'Tiro Devanagari Marathi',serif;color:#fff0f5;
- overflow-x:hidden;
+ font-family:'Tiro Devanagari Marathi',serif;color:#fff0f5;overflow-x:hidden;
 }
 #particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .particle{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.75;text-shadow:0 0 12px #ff8db5}
@@ -52,6 +51,10 @@ h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0
 @keyframes ring{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-12deg) scale(1.08)}30%{transform:rotate(12deg) scale(1.08)}45%{transform:rotate(-9deg)}60%{transform:rotate(9deg)}75%{transform:rotate(0)}}
 .divider{width:65px;height:2px;background:linear-gradient(90deg,transparent,#ff8db5,transparent);margin:25px auto}
 .intro{font-size:19px;line-height:2;color:#ffe0eb;margin-bottom:20px}
+.music-player{display:flex;flex-direction:column;align-items:center;gap:9px;margin:22px auto 28px}
+.music-btn{border:1px solid rgba(255,190,215,.55);padding:12px 24px;background:linear-gradient(120deg,#8d2d55,#d95d89);color:white;border-radius:50px;font-size:14px;font-family:Poppins,sans-serif;cursor:pointer;box-shadow:0 7px 22px #ff78a944;transition:.3s}
+.music-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #ff78a966}
+.music-note{font-family:Poppins,sans-serif;font-size:10px;color:#ffc0d5;letter-spacing:.5px}
 .envelope-area{margin:30px auto 12px;cursor:pointer;width:180px;height:125px;position:relative;transition:.4s;filter:drop-shadow(0 0 18px #ff78a9)}
 .envelope-area:hover{transform:translateY(-8px) scale(1.04)}
 .envelope{position:absolute;inset:0;background:#c84e7b;border-radius:8px;box-shadow:0 12px 25px #b75c7b40}
@@ -73,8 +76,13 @@ h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0
 </style>
 </head>
 <body>
+<audio id="bgMusic" loop preload="none">
+ <source src="sorry-song.mp3" type="audio/mpeg">
+</audio>
+
 <div class="stars"></div>
 <div id="particles"></div>
+
 <main class="container">
  <div class="card">
   <div class="top-label">A little message from my heart</div>
@@ -86,6 +94,12 @@ h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0
   </div>
   <h1>माझ्या Paru साठी...</h1>
   <div class="subtitle">A HEARTFELT APOLOGY ❤️</div>
+
+  <div class="music-player">
+   <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()">🎵 Play Our Song</button>
+   <div class="music-note">A LITTLE SONG, JUST FOR YOU ❤️</div>
+  </div>
+
   <div class="divider"></div>
   <p class="intro">
    कधी कधी आपल्या एका चुकीमुळे<br>
@@ -93,10 +107,12 @@ h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0
    आणि आज मला तुला मनापासून काही सांगायचं आहे.
   </p>
   <p style="color:#ffc0d5;font-size:17px">तुझ्यासाठी एक छोटंसं पत्र... 💌</p>
+
   <div class="envelope-area" role="button" tabindex="0" aria-label="पत्र उघडा" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
    <div class="envelope"></div>
   </div>
   <div class="open-text" id="openText">TAP TO OPEN YOUR LETTER ♥</div>
+
   <section class="letter" id="letter">
    <h2>प्रिय Paru... ❤️</h2>
    <p>सर्वात आधी, माझ्याकडून झालेल्या चुकीसाठी मी तुझी मनापासून माफी मागतो.</p>
@@ -121,7 +137,24 @@ h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0
   <div class="footer">MADE WITH A SORRY &amp; A LOT OF LOVE ❤️</div>
  </div>
 </main>
+
 <script>
+async function toggleMusic(){
+ const music=document.getElementById("bgMusic");
+ const btn=document.getElementById("musicBtn");
+ if(music.paused){
+  try{
+   await music.play();
+   btn.textContent="⏸ Pause Song";
+  }catch(error){
+   btn.textContent="⚠️ MP3 file तपासा";
+   alert("गाणं सुरू झालं नाही. sorry-song.mp3 ही फाइल index.html सोबत GitHub वर Upload केली आहे का ते तपासा.");
+  }
+ }else{
+  music.pause();
+  btn.textContent="🎵 Play Our Song";
+ }
+}
 function openLetter(){
  const letter=document.getElementById("letter");
  letter.style.display="block";
