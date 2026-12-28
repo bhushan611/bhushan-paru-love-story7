@@ -1,185 +1,319 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#210817">
+
 <title>For My Paru ❤️</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--rose:#ff8db5;--light:#ffe0eb;--wine:#210817}
-body{
- min-height:100vh;
- background:
-  radial-gradient(ellipse at 15% 20%,rgba(255,90,150,.28),transparent 40%),
-  radial-gradient(ellipse at 85% 80%,rgba(160,35,90,.35),transparent 45%),
-  radial-gradient(circle at 50% 0%,rgba(130,45,90,.25),transparent 45%),
-  linear-gradient(135deg,#180713,#401027,#210817);
- font-family:'Tiro Devanagari Marathi',serif;color:#fff0f5;overflow-x:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.particle{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.75;text-shadow:0 0 12px #ff8db5}
-@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
- radial-gradient(2px 2px at 20% 30%,#fff8 50%,transparent 100%),
- radial-gradient(1.5px 1.5px at 75% 20%,#fff9 50%,transparent 100%),
- radial-gradient(2px 2px at 55% 75%,#fff7 50%,transparent 100%),
- radial-gradient(1px 1px at 88% 62%,#fff9 50%,transparent 100%),
- radial-gradient(1.5px 1.5px at 35% 85%,#fff8 50%,transparent 100%);
- animation:twinkle 4s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
-.container{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 16px}
-.card{
- width:100%;max-width:680px;background:rgba(255,235,243,.09);
- border:1px solid rgba(255,210,230,.25);border-radius:30px;padding:45px 38px;
- text-align:center;backdrop-filter:blur(22px);
- box-shadow:0 0 50px rgba(255,70,140,.15),inset 0 0 30px rgba(255,255,255,.04);
- animation:enter 1s ease;
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #210817, #54152e, #160817);
+  color: white;
+  overflow-x: hidden;
 }
-@keyframes enter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-.top-label{font-family:Poppins,sans-serif;font-size:11px;letter-spacing:4px;color:#ffc0d5;text-transform:uppercase}
-.flower{font-size:49px;margin:22px 0 12px;filter:drop-shadow(0 0 14px #ff5c99);animation:glow 2.5s infinite alternate}
-@keyframes glow{to{filter:drop-shadow(0 0 25px #ff8db5);transform:scale(1.06)}}
-h1{font-size:clamp(30px,7vw,43px);color:#ffb1cc;margin-bottom:12px;text-shadow:0 0 25px #ff5c99}
-.subtitle{font-family:Poppins,sans-serif;color:#ffc0d5;font-size:12px;letter-spacing:2px}
-.phone-call{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px auto 22px}
-.phone-icon{font-size:43px;filter:drop-shadow(0 0 14px #ff78a9);animation:ring 1.8s ease-in-out infinite}
-.call-bubble{position:relative;background:linear-gradient(120deg,#bd426d,#ed87a9);color:white;padding:9px 20px;border-radius:22px;font-size:16px;box-shadow:0 7px 22px #ff78a944}
-.call-bubble:before{content:"";position:absolute;top:-7px;left:calc(50% - 7px);border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8px solid #d65e88}
-.call-caption{font-family:Poppins,sans-serif;font-size:11px;letter-spacing:.3px;color:#ffc0d5}
-@keyframes ring{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-12deg) scale(1.08)}30%{transform:rotate(12deg) scale(1.08)}45%{transform:rotate(-9deg)}60%{transform:rotate(9deg)}75%{transform:rotate(0)}}
-.divider{width:65px;height:2px;background:linear-gradient(90deg,transparent,#ff8db5,transparent);margin:25px auto}
-.intro{font-size:19px;line-height:2;color:#ffe0eb;margin-bottom:20px}
-.music-player{display:flex;flex-direction:column;align-items:center;gap:9px;margin:22px auto 28px}
-.music-btn{border:1px solid rgba(255,190,215,.55);padding:12px 24px;background:linear-gradient(120deg,#8d2d55,#d95d89);color:white;border-radius:50px;font-size:14px;font-family:Poppins,sans-serif;cursor:pointer;box-shadow:0 7px 22px #ff78a944;transition:.3s}
-.music-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #ff78a966}
-.music-note{font-family:Poppins,sans-serif;font-size:10px;color:#ffc0d5;letter-spacing:.5px}
-.envelope-area{margin:30px auto 12px;cursor:pointer;width:180px;height:125px;position:relative;transition:.4s;filter:drop-shadow(0 0 18px #ff78a9)}
-.envelope-area:hover{transform:translateY(-8px) scale(1.04)}
-.envelope{position:absolute;inset:0;background:#c84e7b;border-radius:8px;box-shadow:0 12px 25px #b75c7b40}
-.envelope:before{content:"";position:absolute;top:0;left:0;border-left:90px solid transparent;border-right:90px solid transparent;border-top:72px solid #f6b6cc;z-index:2}
-.envelope:after{content:"♥";position:absolute;top:43px;left:75px;color:white;font-size:30px;z-index:3}
-.open-text{font-family:Poppins,sans-serif;font-size:12px;color:#ffc0d5;margin-top:15px;letter-spacing:1px}
-.letter{display:none;text-align:left;background:rgba(255,240,246,.97);border:1px solid #ffb4cf;border-radius:20px;padding:28px 24px;margin-top:25px;animation:enter .8s ease;color:#71334c}
-.letter h2{color:#b23e69;font-size:24px;text-align:center;margin-bottom:20px}
-.letter p{font-size:17px;line-height:2.1;color:#71334c;margin-bottom:15px}
-.quote{text-align:center;font-size:20px;color:#c33f70;line-height:1.9;margin:22px 0}
-.action{border:none;padding:15px 29px;background:linear-gradient(120deg,#bd426d,#ed87a9);color:white;border-radius:50px;font-size:16px;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px #c45a8040;transition:.3s}
-.action:hover{transform:scale(1.04);box-shadow:0 10px 28px #ff78a966}
-#ending{display:none;margin-top:25px;padding:22px;background:#fff0f5;border-radius:18px;animation:enter .7s ease}
-#ending h2{color:#b52f61;margin-bottom:12px}
-#ending p{font-size:17px;line-height:2;color:#71334c}
-.footer{margin-top:30px;font-size:12px;color:#ffb6d0;font-family:Poppins,sans-serif;letter-spacing:1px}
-@media(max-width:500px){.card{padding:32px 19px;border-radius:23px}.intro{font-size:17px}.letter{padding:23px 17px}.letter p{font-size:16px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -50px;
+  color: #ff80a8;
+  font-size: 22px;
+  opacity: 0.5;
+  animation: float 12s linear infinite;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 3s; }
+.heart:nth-child(3) { left: 55%; animation-delay: 5s; }
+.heart:nth-child(4) { left: 75%; animation-delay: 2s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 7s; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 0;
+  text-align: center;
+}
+
+.phone {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  border: 2px solid #ff9cba;
+  border-radius: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  box-shadow: 0 0 30px #ff477f66;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); box-shadow: 0 0 45px #ff477f; }
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  color: #ffb3ca;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #f8cbd9;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,180,205,0.3);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 10px 40px #0005;
+}
+
+.card h2 {
+  color: #ffb2ca;
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.letter {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 17px;
+  line-height: 2.1;
+  color: #fff0f5;
+  text-align: left;
+}
+
+.letter p {
+  margin-bottom: 16px;
+}
+
+.highlight {
+  color: #ffb0ca;
+  font-weight: bold;
+  text-align: center;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+.music-box {
+  margin-top: 28px;
+  padding: 23px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #ff9cba66;
+  border-radius: 20px;
+}
+
+.music-box h3 {
+  color: #ffc0d4;
+  margin-bottom: 8px;
+}
+
+.music-box p {
+  font-size: 13px;
+  color: #f5c8d8;
+  margin-bottom: 17px;
+}
+
+.play-btn {
+  border: none;
+  padding: 14px 30px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ff477f, #ff8eae);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #ff477f55;
+  transition: 0.3s;
+}
+
+.play-btn:hover {
+  transform: scale(1.06);
+}
+
+#status {
+  color: #ffd1df;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #ffc0d4;
+  font-size: 14px;
+  line-height: 2;
+}
+
+@media(max-width: 480px) {
+  .container { padding: 35px 0; }
+  .card { padding: 23px 17px; }
+  .letter { font-size: 15px; }
+}
 </style>
 </head>
-<body>
-<audio id="bgMusic" loop preload="none">
- <source src="sorry-song.mp3" type="audio/mpeg">
-</audio>
 
-<div class="stars"></div>
-<div id="particles"></div>
+<body>
+
+<div class="hearts">
+  <div class="heart">❤️</div>
+  <div class="heart">💕</div>
+  <div class="heart">💗</div>
+  <div class="heart">❤️</div>
+  <div class="heart">💖</div>
+</div>
 
 <main class="container">
- <div class="card">
-  <div class="top-label">A little message from my heart</div>
-  <div class="flower">🌹</div>
-  <div class="phone-call" aria-label="फोनवरून मनापासून सॉरी सांगत आहे">
-   <div class="phone-icon">📱</div>
-   <div class="call-bubble">Sorry Paru... 🥺❤️</div>
-   <div class="call-caption">एक फोन... फक्त तुला मनापासून Sorry म्हणण्यासाठी</div>
-  </div>
-  <h1>माझ्या Paru साठी...</h1>
-  <div class="subtitle">A HEARTFELT APOLOGY ❤️</div>
 
-  <div class="music-player">
-   <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()">🎵 Play Our Song</button>
-   <div class="music-note">A LITTLE SONG, JUST FOR YOU ❤️</div>
-  </div>
+  <div class="phone">💌</div>
 
-  <div class="divider"></div>
-  <p class="intro">
-   कधी कधी आपल्या एका चुकीमुळे<br>
-   आपल्या जवळच्या व्यक्तीला खूप त्रास होतो... 🥺<br>
-   आणि आज मला तुला मनापासून काही सांगायचं आहे.
+  <h1>For My Paru ❤️</h1>
+
+  <p class="subtitle">
+    काही भावना शब्दांत सांगणं कठीण असतं...
   </p>
-  <p style="color:#ffc0d5;font-size:17px">तुझ्यासाठी एक छोटंसं पत्र... 💌</p>
 
-  <div class="envelope-area" role="button" tabindex="0" aria-label="पत्र उघडा" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
-   <div class="envelope"></div>
-  </div>
-  <div class="open-text" id="openText">TAP TO OPEN YOUR LETTER ♥</div>
+  <section class="card">
 
-  <section class="letter" id="letter">
-   <h2>प्रिय Paru... ❤️</h2>
-   <p>सर्वात आधी, माझ्याकडून झालेल्या चुकीसाठी मी तुझी मनापासून माफी मागतो.</p>
-   <p>माझ्या एका चुकीमुळे तुला जो त्रास झाला, त्याचं मला खरंच खूप वाईट वाटतं. मी माझी चूक योग्य ठरवणार नाही, कारण तुझ्या भावना आणि तुझं मन माझ्यासाठी महत्त्वाचं आहे.</p>
-   <p>कदाचित माझ्या बोलण्यामुळे किंवा वागण्यामुळे तुला दुखावलं गेलं असेल. पण विश्वास ठेव, तुला दुखावण्याचा माझा हेतू कधीच नव्हता.</p>
-   <p>मला फक्त एवढंच सांगायचं आहे की तुझं हसणं, तुझं बोलणं आणि तुझा आनंद माझ्यासाठी खूप मौल्यवान आहे.</p>
-   <p>मी फक्त Sorry म्हणण्यापेक्षा माझ्या वागण्यातून माझी चूक सुधारण्याचा प्रयत्न करेन. पुन्हा अशी चूक होऊ नये याची काळजी घेईन.</p>
-   <p>तुला लगेच माफ करावंसं वाटलं नाही तरी मी समजू शकतो. तुला जितका वेळ हवा आहे तो घे. तुझ्या भावनांचा मी आदर करेन.</p>
-   <div class="divider"></div>
-   <div class="quote">"माझी चूक झाली आहे,<br>पण माझी माफी मात्र अगदी मनापासून आहे..." ❤️</div>
-   <p style="text-align:center">Really Sorry माझ्या Paru! 🥺</p>
-   <div style="text-align:center;margin-top:25px">
-    <button class="action" onclick="showEnding()">अजून एक गोष्ट सांगायची आहे ❤️</button>
-   </div>
-   <div id="ending">
-    <h2>मला माफ करशील का? 🥺</h2>
-    <p>मला तुझ्यावर कोणताही दबाव टाकायचा नाही. फक्त माझी चूक समजून घेऊन मला पुन्हा एकदा स्वतःला सुधारण्याची संधी द्यावी, एवढीच मनापासून इच्छा आहे.</p>
-    <p style="margin-top:15px;color:#b23e69;text-align:center">तू माझ्यासाठी खूप खास आहेस, Paru. ❤️</p>
-    <div style="font-size:35px;text-align:center;margin-top:15px">🌷❤️🌷</div>
-   </div>
+    <h2>माझ्या Paru साठी... 🥺❤️</h2>
+
+    <div class="letter">
+
+      <p>प्रिय Paru, ❤️</p>
+
+      <p>
+        कधी कधी नकळत आपल्या बोलण्यामुळे
+        किंवा वागण्यामुळे आपल्या आवडत्या व्यक्तीचं
+        मन दुखावलं जातं.
+      </p>
+
+      <p>
+        माझ्याकडूनही काही चूक झाली असेल,
+        माझ्या कोणत्याही शब्दामुळे तुला वाईट वाटलं
+        असेल तर मनापासून Sorry!
+      </p>
+
+      <p>
+        तुला दुखावण्याचा माझा कधीच हेतू नव्हता.
+        तू माझ्यासाठी खूप खास आहेस आणि
+        तुझं हसणं माझ्यासाठी खूप महत्त्वाचं आहे.
+      </p>
+
+      <p>
+        आपल्यात कधी रुसवे-फुगवे होतील,
+        कधी वाद होतील, पण त्यापेक्षा आपलं
+        एकमेकांना समजून घेणं जास्त महत्त्वाचं आहे.
+      </p>
+
+      <p>
+        मला फक्त एवढंच सांगायचं आहे की,
+        माझ्या मनात तुझ्याबद्दल खूप प्रेम आणि
+        खूप आदर आहे.
+      </p>
+
+      <p class="highlight">
+        Really Sorry माझ्या Paru! ❤️
+      </p>
+
+      <p style="text-align:center">
+        मला माफ करशील ना? 🥺
+      </p>
+
+    </div>
+
   </section>
-  <div class="footer">MADE WITH A SORRY &amp; A LOT OF LOVE ❤️</div>
- </div>
+
+  <section class="music-box">
+
+    <h3>🎵 A Song For You ❤️</h3>
+
+    <p>हे गाणं फक्त तुझ्यासाठी...</p>
+
+    <button class="play-btn" id="playButton">
+      ❤️ Play Our Song
+    </button>
+
+    <audio id="mySong" loop preload="none">
+      <source src="sorry-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="status">गाणं ऐकण्यासाठी Play दाब ❤️</div>
+
+  </section>
+
+  <div class="footer">
+    <p>तू माझ्यासाठी खूप खास आहेस, Paru. ❤️</p>
+    <p>Take Care My Paru! 💗</p>
+  </div>
+
 </main>
 
 <script>
-async function toggleMusic(){
- const music=document.getElementById("bgMusic");
- const btn=document.getElementById("musicBtn");
- if(music.paused){
-  try{
-   await music.play();
-   btn.textContent="⏸ Pause Song";
-  }catch(error){
-   btn.textContent="⚠️ MP3 file तपासा";
-   alert("गाणं सुरू झालं नाही. sorry-song.mp3 ही फाइल index.html सोबत GitHub वर Upload केली आहे का ते तपासा.");
+const song = document.getElementById("mySong");
+const button = document.getElementById("playButton");
+const statusText = document.getElementById("status");
+
+button.addEventListener("click", async () => {
+
+  if (song.paused) {
+
+    try {
+      await song.play();
+
+      button.innerHTML = "⏸ Pause Song";
+      statusText.innerHTML = "Playing our special song... ❤️";
+
+    } catch (error) {
+
+      statusText.innerHTML =
+        "Song सुरू झाला नाही. MP3 फाइल तपासा.";
+
+    }
+
+  } else {
+
+    song.pause();
+
+    button.innerHTML = "❤️ Play Our Song";
+    statusText.innerHTML = "Song Paused 💗";
+
   }
- }else{
-  music.pause();
-  btn.textContent="🎵 Play Our Song";
- }
-}
-function openLetter(){
- const letter=document.getElementById("letter");
- letter.style.display="block";
- document.getElementById("openText").innerText="YOUR LETTER IS OPEN ❤️";
- letter.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function showEnding(){
- const ending=document.getElementById("ending");
- ending.style.display="block";
- ending.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function createParticle(){
- const p=document.createElement("div");
- p.className="particle";
- p.innerText=["♥","♡","🌸","✨"][Math.floor(Math.random()*4)];
- p.style.left=Math.random()*100+"%";
- p.style.fontSize=(14+Math.random()*16)+"px";
- p.style.animationDuration=(6+Math.random()*6)+"s";
- document.getElementById("particles").appendChild(p);
- setTimeout(()=>p.remove(),12000);
-}
-setInterval(createParticle,650);
+
+});
 </script>
- <audio controls loop>
-  <source src="paru-song.mp3" type="audio/mpeg">
-</audio>
+
 </body>
 </html>
